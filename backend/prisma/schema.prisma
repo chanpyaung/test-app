@@ -13,6 +13,14 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum JobStatus {
+  NEW
+  APPLIED
+  INTERVIEWING
+  OFFER
+  REJECTED
+}
+
 model Job {
   id        Int @id @default(autoincrement())
   company   String @unique
@@ -21,6 +29,7 @@ model Job {
   notes String?
   candidate User? @relation(fields: [authorId], references: [id], onDelete: Cascade)
   authorId  Int
+  status    JobStatus @default(NEW)
 }
 
 model User {
